@@ -64,7 +64,7 @@ fi
 "$LLAMA_SERVER_BIN" \
   -m /root/unsloth/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
   --mmproj /root/unsloth/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf \
-  # --spec-type draft-mtp --spec-draft-n-max 2 \
+  --spec-type draft-mtp --spec-draft-n-max 2 \
   --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
 -ngl 999 \
   -c 131072 \
