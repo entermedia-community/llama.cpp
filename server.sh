@@ -66,25 +66,31 @@ fi
   --mmproj /root/unsloth/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf \
   # --spec-type draft-mtp --spec-draft-n-max 2 \
   --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
-  -ngl 999 \
-  -c 163840 \
+-ngl 999 \
+  -c 131072 \
   -n 16384 \
-  -np 2 \
+  -np 1 \
   -b 2048 \
-  -ub 1024 \
+  -ub 2048 \
   -fa on \
-  --timeout 300 \
   -ctk q8_0 \
   -ctv q8_0 \
+  --spec-type draft-mtp \
+  --spec-draft-n-max 2 \
+  --spec-draft-p-min 0.8 \
+  --lazy-mode off \
+  -ot per_layer_token_embd=CPU \
   -t 8 \
+  --timeout 300 \
   --temp 1.0 \
   --top-p 0.95 \
   --top-k 20 \
   --min-p 0.0 \
   --presence-penalty 0.0 \
-  --repeat-penalty 1.05 \
+  --repeat-penalty 1.0 \
   --reasoning auto \
-  --reasoning-budget 1024 \
+  --reasoning-budget 512 \
+  --reasoning-effort low \
   --chat-template-kwargs '{"reasoning_effort": "low"}' \
   --jinja \
   $API_KEY_ARG \
