@@ -62,9 +62,10 @@ fi
 
 #nohup sh -c '
 "$LLAMA_SERVER_BIN" \
-  -m /root/unsloth/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf \
-  -md /root/unsloth/Qwen3.8-27B-GGUF/mtp-Qwen3.8-27B-Q4_0.gguf \
-  --mmproj /root/unsloth/Qwen3.8-27B-GGUF/mmproj-F16.gguf \
+  -m /root/unsloth/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
+  --mmproj /root/unsloth/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf \
+  # --spec-type draft-mtp --spec-draft-n-max 2 \
+  --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
   -ngl 999 \
   -c 163840 \
   -n 16384 \
@@ -76,10 +77,10 @@ fi
   -ctk q8_0 \
   -ctv q8_0 \
   -t 8 \
-  --temp 0.7 \
-  --top-p 0.80 \
+  --temp 1.0 \
+  --top-p 0.95 \
   --top-k 20 \
-  --min-p 0.05 \
+  --min-p 0.0 \
   --presence-penalty 0.0 \
   --repeat-penalty 1.05 \
   --reasoning auto \
